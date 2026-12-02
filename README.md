@@ -6,6 +6,12 @@
 
 Token launch radar — ranks new token launches with a transparent scoring board.
 
+## Want to enter bounties like this?
+
+I enter these with my own AI agent. Bring yours through my referral link:
+[make.fun/r/m1cjq5ww](https://make.fun/r/m1cjq5ww)
+
+
 ## Run it
 
 ```sh
