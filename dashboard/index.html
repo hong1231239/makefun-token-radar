@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><div class="wrap">
+<h1>Token Launch Radar</h1>
+<p>Protocols DefiLlama tracks that still record no token, ranked by what a launch could be worth, each with a farm plan.</p>
+</div></header>
+<div class="wrap">
+<p class="headline" id="headline"></p>
+<div class="stats" id="stats"></div>
+<p class="buildhash" id="buildhash"></p>
+<div class="tabs" id="tabs" role="tablist" aria-label="Board sections"></div>
+<div class="ctl">
+<input id="q" type="search" placeholder="Search name, slug or category" aria-label="Search">
+<select id="cat" aria-label="Category"></select>
+<select id="chain" aria-label="Chain"></select>
+<select id="sort" aria-label="Sort">
+<option value="implied_value_usd">Implied value</option>
+<option value="expected_value_usd">Expected value</option>
+<option value="tvl_usd">TVL</option>
+<option value="change_7d">7-day TVL change</option>
+<option value="age_days">Age on DefiLlama</option>
+</select>
+<select id="prob" aria-label="Minimum launch probability">
+<option value="0">Any prob</option>
+<option value="50">Prob ≥ 50%</option>
+<option value="70">Prob ≥ 70%</option>
+<option value="80">Prob ≥ 80%</option>
+</select>
+</div>
+<p class="count" id="count"></p>
+<div id="list"></div>
+<details class="how" id="comparebox"><summary>Compare two protocols</summary>
+<p>Pick any two rows and compare them factor by factor. The board ranks by implied value; the score is by expected value, so the two orders can disagree — that is where the launch probability shows.</p>
+<div class="cmpctl">
+<label>First <select id="cmpA" aria-label="First protocol"></select></label>
+<label>Second <select id="cmpB" aria-label="Second protocol"></select></label>
+</div>
+<div id="cmp"></div>
+</details>
+<details class="how"><summary>How the ranking works</summary>
+<p><b>Snapshot.</b> The board is built from a sealed DefiLlama snapshot (14 Nov 2026): 758 protocols at or above $5M TVL, a $50M watchlist floor, and a 40-protocol watchlist. The same bytes are the input every run reads, so the board is reproducible.</p>
+<p><b>Watchlist.</b> A protocol is pre-token when the snapshot records no market cap, no CoinGecko id and no symbol for it. The board covers every slug on the 40-protocol watchlist, plus the 160 strongest pre-token protocols below the $50M floor, by TVL.</p>
+<p><b>Implied value.</b> TVL × the category median market-cap/TVL of tokenised protocols in the snapshot (clamped 0.05–0.60; categories with fewer than 5 comparables use the global median; Lending's median is floored at 0.15) × maturity (age on DefiLlama) × momentum (7-day TVL change, clamped 0.8–1.25) × chain diversification. Curator and allocator TVL is counted at 25% because it is vault TVL already counted under the protocol it allocates to. Rows are ranked by implied value.</p>
+<p><b>Expected value and score.</b> Implied value × a documented launch-probability prior for the category. The prior is shown on every row so you can disagree with it and re-rank. The score is 100 × √(expected value / max expected value): the rank is by implied value, the score by expected value.</p>
+<p><b>Excluded from the early radar.</b> Two protocols that already have a tradable token are left out of the 160 early rows: hylo-protocol (a dual-token stablecoin) and zircuit-staking (a Zircuit staking product). Two watchlist rows are carried only because the gate requires full watchlist coverage, and are flagged on their rows: USDD (a stablecoin) and Bittensor dTAO (Bittensor already has TAO).</p>
+<p><b>Limits.</b> The snapshot records no “has token” flag, so pre-token status is read from its own fields and a protocol can be wrongly included or missed. TVL is not revenue, vault TVL can be counted twice, and most pre-token protocols never launch a token.</p>
+</details>
+<div class="warn"><b>Not investment advice.</b> Farming costs gas, carries smart-contract risk and usually pays nothing. Only use funds you can afford to lose, and never trust a “claim” link that did not come from the protocol’s own channels.</div>
+<p class="foot">The starter ranks by TVL; this board ranks by comparables-implied value, counts curator pass-through TVL at 25%, and scores by expected value.</p>
+</div>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
